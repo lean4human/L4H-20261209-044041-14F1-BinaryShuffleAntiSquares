@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044041-14F1-BinaryShuffleAntiSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 12$, there exists an even binary word $W$ of length $2n$ such that no cyclic shift of $W$ is a shuffle square.",
+          "title": "Binary shuffle anti-squares at every even length from 24 (Grytczuk–Pawlik–Pleszczyński, Conjecture 1)",
+          "value": "The conjecture asks whether the first computed obstructions to obtaining identical subwords by a cyclic shift occur at every subsequent even length."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 12$，都存在长度为 $2n$ 的二进制偶词 $W$，使得 $W$ 的任一循环移位都不是交织平方词。",
+          "title": "每个不小于 24 的偶数长度都存在二进制交织反平方词（Grytczuk–Pawlik–Pleszczyński 猜想 1）",
+          "value": "该猜想追问，从计算发现最短的反平方词起，此后每个偶数长度是否都能找到一个任意循环移位都无法拆成两个相同子词的偶词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Bartłomiej Pawlik",
+          "Mariusz Pleszczyński"
+        ],
+        "locator": "Conjecture 1, §2.2, printed p. 7 of arXiv:2308.13882v2. Definitions in §2.1 and Appendix A.",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Pawlik and Pleszczyński give a length-24 example in §2.2. Table 1 and Appendix A report examples at lengths 24, 26 and 28 and record that every even binary word of positive even length below 24 has a shuffle-square cyclic shift.",
+        "revision": "8a3740c8d82c96a1bebc94e7b320c288baf715b2",
+        "sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f"
+      },
+      "state": "preparing",
+      "target_digest": "8b87ac64d8d616e65722cdb1e9d4234f6be7d56dc2c28631ab2097a6c8f0bcd7"
+    }
+  }
 }
