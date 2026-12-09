@@ -24,6 +24,30 @@
           "value": "该猜想追问，从计算发现最短的反平方词起，此后每个偶数长度是否都能找到一个任意循环移位都无法拆成两个相同子词的偶词。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound is inclusive. Splitting before the first letter or after the last letter gives the identity shift. The total length is at least 24, so a split into equal subwords has positive half-length.",
+        "correspondence": {
+          "conclusion": "At each permitted half-length, there exists a word with the stated parity whose every cyclic shift fails the ordinary shuffle-square test.",
+          "correspondence": "An equal-length Boolean assignment gives a partition of all positions. Filtering the zipped list by either Boolean value keeps the input order. A prefix-suffix decomposition gives a cyclic shift by concatenating the suffix before the prefix.",
+          "definitions": "Section 2.1 defines even words and shuffle squares. Section 2.2 works over the binary alphabet and gives the prefix-suffix description of cyclic shifts. Appendix A defines a shuffle anti-square by evenness and failure of every cyclic shift to be a shuffle square.",
+          "hypotheses": "The half-length ranges over natural numbers at least 12. Each witness is a binary word of length 2n with even multiplicity of both letters.",
+          "reviewer": "site-review-rXe5okPGu_PRMEK1qEF_-OBb6LO5QpTv9SfG0Qs4jTs",
+          "scope": "The frozen proposition is the full binary Conjecture 1, including all half-lengths from 12 onward. The finite evidence in the paper supplies examples at half-lengths 12, 13, and 14.",
+          "source_statement": "Conjecture 1 of arXiv:2308.13882v2, §2.2, p. 7, asserts existence of a shuffle anti-square of length 2n for every n at least 12."
+        },
+        "dependencies": "The target imports Mathlib.Data.List.Defs. Its local definitions use list length, count, zip, filterMap, and concatenation, with no assumptions on the existence of a witness.",
+        "domains": "Finite lists over Bool represent words on {0,1}. The bound n ≥ 12 makes quantification over natural numbers equivalent to the stated integer range. Both colours may have zero multiplicity.",
+        "evidence": {
+          "audit_sha256": "5f896c81017abd1b3b021d738e521813c7668ef46c344eb65d6b1700f709dd6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6571453eb54230bcc2369919eb38bf24943f440809ec0bf5fa8e7a3353545bdd"
+        },
+        "nonvacuity": "Every admitted length has binary even words, including the all-zero word. Each word admits the identity cut. The authors list an anti-square at the boundary length 24.",
+        "preparer": "site-publication-8a3740c8d82c96a1bebc94e7b320c288baf715b2",
+        "reviewer": "site-review-rXe5okPGu_PRMEK1qEF_-OBb6LO5QpTv9SfG0Qs4jTs",
+        "source_sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f",
+        "target_digest": "8b87ac64d8d616e65722cdb1e9d4234f6be7d56dc2c28631ab2097a6c8f0bcd7"
+      },
       "source": {
         "authors": [
           "Jarosław Grytczuk",
@@ -36,7 +60,7 @@
         "revision": "8a3740c8d82c96a1bebc94e7b320c288baf715b2",
         "sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b87ac64d8d616e65722cdb1e9d4234f6be7d56dc2c28631ab2097a6c8f0bcd7"
     }
   }
