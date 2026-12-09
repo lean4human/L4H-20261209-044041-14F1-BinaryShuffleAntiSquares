@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least included half-length is 12. All greater lengths of the form 2n are included.",
+      "clause": "length-and-existence",
+      "conclusion": "The existential word must have the stated length and satisfy the local IsShuffleAntiSquare predicate.",
+      "definitions": "A finite List Bool represents a binary word with no prescribed number of runs or occurrences of a given letter.",
+      "dependencies": "The existential condition uses the definitions of evenness and shift obstruction in IsShuffleAntiSquare.",
+      "hypotheses": "The antecedent is precisely the lower bound 12 ≤ n. The witness is required to have total length 2n.",
+      "nonvacuity": "The interval includes 12, and the paper exhibits a length-24 witness.",
+      "quantifiers": "For each natural half-length n with 12 ≤ n, the existential word is chosen after n.",
+      "scope_and_credit": "This is the full v2 Conjecture 1 in §2.2, p. 7, stated by the three authors of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A letter with no occurrences satisfies the parity test. There is no requirement that both symbols occur.",
+      "clause": "even-letter-counts",
+      "conclusion": "The witness has even counts of zeros and ones, as required of an even word.",
+      "definitions": "The remainder of each letter count upon division by two is zero, which is equivalent to an even multiplicity.",
+      "dependencies": "IsShuffleAntiSquare conjoins IsEven with the independent condition on all rotations.",
+      "hypotheses": "The word is over the binary alphabet. Zero counts are permitted.",
+      "nonvacuity": "Binary words of each permitted even length include words satisfying both parity tests.",
+      "quantifiers": "The parity condition quantifies over both Bool values for the selected word.",
+      "scope_and_credit": "Evenness is defined in §2.1, p. 3, and used in the definition in Appendix A, p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths at least 24, if the subwords agree, neither is empty.",
+      "clause": "shuffle-square-partition",
+      "conclusion": "The ordered subwords on the two sides must be identical. Equality and full coverage imply that each has half the total length.",
+      "definitions": "Zipping and filtering by side gives the two subwords in input order. Each position belongs to exactly one of the two sides.",
+      "dependencies": "The target uses the local subword function and standard list operations to encode the partition.",
+      "hypotheses": "The side list must have the same length as the word, which makes the zip include every position.",
+      "nonvacuity": "A Boolean assignment of the necessary length exists for every word. For the all-zero word, dividing the positions evenly gives equal subwords.",
+      "quantifiers": "A putative shuffle square has some Boolean side assignment for the entire word.",
+      "scope_and_credit": "This is the ordinary shuffle square from §2.1, p. 3, as used in §2.2 and Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty prefix or suffix gives the original word. Repeated rotations of a periodic word give the same universal condition.",
+      "clause": "whole-word-cyclic-shifts",
+      "conclusion": "For each cut, the resulting word fails the ordinary shuffle-square predicate, which gives the required obstruction.",
+      "definitions": "Every such cut gives a cyclic shift suffix ++ prefix, and every cyclic shift of the word is obtained by such a cut.",
+      "dependencies": "The predicate under the negation is the equal-ordered-subword test from the shuffle-square clause.",
+      "hypotheses": "The equality with the chosen word restricts the quantifier to its actual decompositions.",
+      "nonvacuity": "Each word has an identity cut, and each position of a nonempty word provides a cut.",
+      "quantifiers": "All prefix and suffix pairs satisfying word = prefix ++ suffix are tested.",
+      "scope_and_credit": "Section 2.2, p. 5, and Appendix A, p. 14, give the whole-word rotation condition. Table 1 and Appendix A report its finite obstructions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6571453eb54230bcc2369919eb38bf24943f440809ec0bf5fa8e7a3353545bdd",
+  "repository": "lean4human/L4H-20261209-044041-14F1-BinaryShuffleAntiSquares",
+  "reviewer_operation": "site-review-rXe5okPGu_PRMEK1qEF_-OBb6LO5QpTv9SfG0Qs4jTs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v2 statement on p. 7, read with the binary domain in §2.2 and the definitions in §2.1 and Appendix A, supplies the full quantifier range, word parity, partition condition, and cyclic-shift obstruction. The four clauses account for each component of the frozen proposition. Appendix A also states failure for the original word, which follows from the identity cut already covered by the Lean quantifier. The source credits Grytczuk, Pawlik, and Pleszczyński with this conjecture and its finite cases.",
+  "source_digest": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 12$, there exists an even binary word $W$ of length $2n$",
+      "id": "length-and-existence",
+      "lean_fragment": "∀ n : Nat, 12 ≤ n → ∃ word : List Bool,\n    word.length = 2 * n ∧ BinaryShuffleAntiSquare.IsShuffleAntiSquare word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is even if both letter counts are even, allowing zero occurrences.",
+      "id": "even-letter-counts",
+      "lean_fragment": "∀ letter : Bool, word.count letter % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A shuffle square is a word whose positions can be partitioned into two sets such that reading each set in the original order gives the same subword.",
+      "id": "shuffle-square-partition",
+      "lean_fragment": "∃ sides : List Bool,\n    sides.length = word.length ∧\n      BinaryShuffleAntiSquare.subword word sides false =\n        BinaryShuffleAntiSquare.subword word sides true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cyclic shift of $W$ is $YX$ for a factorization $W=XY$ into a prefix and a suffix. Either factor may be empty.",
+      "id": "whole-word-cyclic-shifts",
+      "lean_fragment": "∀ prefixWord suffixWord : List Bool,\n      word = prefixWord ++ suffixWord →\n        ¬ BinaryShuffleAntiSquare.IsShuffleSquare (suffixWord ++ prefixWord)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a3740c8d82c96a1bebc94e7b320c288baf715b2",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for an even binary word at each length 2n from 24 onward whose every cyclic shift fails to split into two identical ordered subwords. This formalizes Conjecture 1 of arXiv:2308.13882v2, §2.2, p. 7.",
+      "credit": "Jarosław Grytczuk, Bartłomiej Pawlik, and Mariusz Pleszczyński state Conjecture 1 in the 30 June 2024 arXiv v2 and give finite examples for lengths 24, 26, and 28 in Table 1 and Appendix A.",
+      "motivation": "The authors computed the minimum number of shuffle-square rotations of an even binary word for lengths through 28. The minimum first reaches zero at length 24, prompting the question whether it stays zero at every subsequent even length.",
+      "statement": "For every integer $n\\ge 12$, there exists an even binary word $W$ of length $2n$ such that no cyclic shift of $W$ is a shuffle square.",
+      "title": "Binary shuffle anti-squares at every even length from 24 (Grytczuk–Pawlik–Pleszczyński, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "目标要求对每个不小于 24 的偶数长度，找到一个二进制偶词，使其每个循环移位都无法拆成两个按原顺序读取的相同子词。它对应 arXiv:2308.13882v2 第 2.2 节第 7 页的猜想 1。",
+      "credit": "Jarosław Grytczuk、Bartłomiej Pawlik 和 Mariusz Pleszczyński 在 2024 年 6 月 30 日的 arXiv v2 陈述猜想 1，并在表 1 和附录 A 给出长度 24、26、28 的有限实例。",
+      "motivation": "原作者计算了长度不超过 28 的二进制偶词在循环移位后成为交织平方词的最少移位数。这个最小值在长度 24 首次为零，因此他们追问此后每个偶数长度的最小值是否都为零。",
+      "statement": "对每个整数 $n\\ge 12$，都存在长度为 $2n$ 的二进制偶词 $W$，使得 $W$ 的任一循环移位都不是交织平方词。",
+      "title": "每个不小于 24 的偶数长度都存在二进制交织反平方词（Grytczuk–Pawlik–Pleszczyński 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044041-14F1-BinaryShuffleAntiSquares",
+  "review_scope": {
+    "boundary_cases": "The bound is inclusive. Splitting before the first letter or after the last letter gives the identity shift. The total length is at least 24, so a split into equal subwords has positive half-length.",
+    "correspondence": {
+      "conclusion": "At each permitted half-length, there exists a word with the stated parity whose every cyclic shift fails the ordinary shuffle-square test.",
+      "correspondence": "An equal-length Boolean assignment gives a partition of all positions. Filtering the zipped list by either Boolean value keeps the input order. A prefix-suffix decomposition gives a cyclic shift by concatenating the suffix before the prefix.",
+      "definitions": "Section 2.1 defines even words and shuffle squares. Section 2.2 works over the binary alphabet and gives the prefix-suffix description of cyclic shifts. Appendix A defines a shuffle anti-square by evenness and failure of every cyclic shift to be a shuffle square.",
+      "hypotheses": "The half-length ranges over natural numbers at least 12. Each witness is a binary word of length 2n with even multiplicity of both letters.",
+      "reviewer": "site-review-rXe5okPGu_PRMEK1qEF_-OBb6LO5QpTv9SfG0Qs4jTs",
+      "scope": "The frozen proposition is the full binary Conjecture 1, including all half-lengths from 12 onward. The finite evidence in the paper supplies examples at half-lengths 12, 13, and 14.",
+      "source_statement": "Conjecture 1 of arXiv:2308.13882v2, §2.2, p. 7, asserts existence of a shuffle anti-square of length 2n for every n at least 12."
+    },
+    "dependencies": "The target imports Mathlib.Data.List.Defs. Its local definitions use list length, count, zip, filterMap, and concatenation, with no assumptions on the existence of a witness.",
+    "domains": "Finite lists over Bool represent words on {0,1}. The bound n ≥ 12 makes quantification over natural numbers equivalent to the stated integer range. Both colours may have zero multiplicity.",
+    "nonvacuity": "Every admitted length has binary even words, including the all-zero word. Each word admits the identity cut. The authors list an anti-square at the boundary length 24.",
+    "preparer": "site-publication-8a3740c8d82c96a1bebc94e7b320c288baf715b2",
+    "reviewer": "site-review-rXe5okPGu_PRMEK1qEF_-OBb6LO5QpTv9SfG0Qs4jTs",
+    "source_sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f",
+    "target_digest": "8b87ac64d8d616e65722cdb1e9d4234f6be7d56dc2c28631ab2097a6c8f0bcd7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarosław Grytczuk",
+      "Bartłomiej Pawlik",
+      "Mariusz Pleszczyński"
+    ],
+    "locator": "Conjecture 1, §2.2, printed p. 7 of arXiv:2308.13882v2. Definitions in §2.1 and Appendix A.",
+    "path": "README.md",
+    "prior_credit": "Grytczuk, Pawlik and Pleszczyński give a length-24 example in §2.2. Table 1 and Appendix A report examples at lengths 24, 26 and 28 and record that every even binary word of positive even length below 24 has a shuffle-square cyclic shift.",
+    "revision": "8a3740c8d82c96a1bebc94e7b320c288baf715b2",
+    "sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f"
+  },
+  "source_digest": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f",
+  "sources": {
+    "README.md": {
+      "sha256": "0655bbac21e7628a0cbb02ad5ef396d6846b92c4e3c310df53a9b5e25aedb07f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Defs\n\n/-- Read the positions assigned to the given side in their original order. -/\ndef BinaryShuffleAntiSquare.subword (word sides : List Bool) (side : Bool) : List Bool :=\n  (word.zip sides).filterMap fun (letter, assignedSide) =>\n    if assignedSide = side then some letter else none\n\n/-- Partition all positions into two disjoint identical subwords. -/\ndef BinaryShuffleAntiSquare.IsShuffleSquare (word : List Bool) : Prop :=\n  ∃ sides : List Bool,\n    sides.length = word.length ∧\n      BinaryShuffleAntiSquare.subword word sides false =\n        BinaryShuffleAntiSquare.subword word sides true\n\n/-- Each letter occurs an even number of times. -/\ndef BinaryShuffleAntiSquare.IsEven (word : List Bool) : Prop :=\n  ∀ letter : Bool, word.count letter % 2 = 0\n\n/-- Every cut, including the cut giving the original word, fails to make a shuffle square. -/\ndef BinaryShuffleAntiSquare.IsShuffleAntiSquare (word : List Bool) : Prop :=\n  BinaryShuffleAntiSquare.IsEven word ∧\n    ∀ prefixWord suffixWord : List Bool,\n      word = prefixWord ++ suffixWord →\n        ¬ BinaryShuffleAntiSquare.IsShuffleSquare (suffixWord ++ prefixWord)\n\n/-- Grytczuk, Pawlik and Pleszczyński, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 12 ≤ n → ∃ word : List Bool,\n    word.length = 2 * n ∧ BinaryShuffleAntiSquare.IsShuffleAntiSquare word\n",
+    "state": "preparing",
+    "target_digest": "8b87ac64d8d616e65722cdb1e9d4234f6be7d56dc2c28631ab2097a6c8f0bcd7"
+  },
+  "target_id": "proposition"
+}
